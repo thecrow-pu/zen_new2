@@ -1,14 +1,56 @@
-{% extends 'base.html' %}
-{% block body_block %}
+{% extends 'base.html' %} {% block body_block %}
 
-<div class="container mt-5">
-    <h2>Chỉnh Sửa Thành Viên: {{ team.name }}</h2>
-    <form method="POST">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit" class="btn btn-success">Save</button>
-        <a href="{% url 'first_app:about' %}" class="btn btn-secondary">Cancel</a>
-    </form>
-</div>
+<main class="main">
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="card shadow-lg p-4 mb-5 bg-white rounded">
+          <h1 class="card-title text-center mb-4 text-primary">
+            Chỉnh Sửa Thành Viên: {{ team.name }}
+          </h1>
+
+          <form method="POST">
+            {% csrf_token %} {# HIỂN THỊ ẢNH HIỆN TẠI #} {% if team.image_url %}
+            <div class="mb-3 text-center">
+              <label class="form-label fw-bold">Ảnh hiện tại</label>
+              <div>
+                <img
+                  src="{{ team.image_url }}"
+                  alt="Ảnh của {{ team.name }}"
+                  class="img-fluid rounded shadow-sm"
+                  style="max-width: 200px; height: auto"
+                />
+              </div>
+            </div>
+            {% endif %}
+
+            <!-- Lặp qua các trường của form để hiển thị đẹp hơn -->
+            {% for field in form %}
+            <div class="mb-3">
+              <label for="{{ field.id_for_label }}" class="form-label fw-bold"
+                >{{ field.label }}</label
+              >
+              {{ field.as_widget.attrs.class }} {{ field }}
+            </div>
+            {% endfor %}
+
+            <div
+              class="d-grid gap-2 d-md-flex justify-content-md-end mt-4 pt-3 border-top"
+            >
+              <button type="submit" class="btn btn-success btn-lg px-5">
+                Lưu Thay Đổi
+              </button>
+              <a
+                href="{% url 'first_app:about' %}"
+                class="btn btn-secondary btn-lg px-5"
+                >Hủy bỏ</a
+              >
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
 
 {% endblock %}

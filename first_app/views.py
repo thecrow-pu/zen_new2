@@ -49,7 +49,7 @@ class CreatePostView(CreateView):
     """View để tạo bài viết mới."""
     model = Post
     form_class = PostForm 
-    template_name = 'first_app/post_create.html'
+    template_name = 'first_app/post_form.html'
     
     # KHẮC PHỤC LỖI CHUYỂN HƯỚNG: PHẢI DÙNG reverse() KHÔNG CÓ _lazy
     def get_success_url(self):
@@ -60,7 +60,7 @@ class UpdatePostView(UpdateView):
     """View để cập nhật bài viết hiện có."""
     model = Post
     form_class = PostForm
-    template_name = 'first_app/post_update.html'
+    template_name = 'first_app/post_form.html'
     context_object_name = 'post'
 
     def get_success_url(self):
